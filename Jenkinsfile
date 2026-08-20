@@ -1,42 +1,36 @@
 pipeline {
-
     agent any
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Downloading source code...'
+                echo 'Getting source code from GitHub...'
                 checkout scm
             }
         }
 
-        stage('Build') {
+        stage('Check HTML File') {
             steps {
-                echo 'Building application...'
-                bat 'mvn clean compile'
+                echo 'Checking index.html...'
+                bat 'if exist index.html (echo index.html found) else (exit /b 1)'
             }
         }
 
-        stage('Test') {
+        stage('Build Success') {
             steps {
-                echo 'Running tests...'
-                bat 'mvn test'
+                echo 'HTML project checked successfully!'
             }
         }
-
     }
 
     post {
-
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo 'SUCCESS: Jenkins CI Pipeline completed successfully!'
         }
 
         failure {
-            echo 'CI Pipeline failed!'
+            echo 'FAILURE: Jenkins CI Pipeline failed!'
         }
-
     }
-
 }
